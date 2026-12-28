@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My recipe box</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<meta name="theme-color" content="#ffd23f">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f1b);--ink:light-dark(#2a1026,#fbeff4);--soft:light-dark(#6d5468,#c9b0c2);--line:light-dark(#e6dce3,#4a3145);--field:light-dark(#f8f3f6,#2c1a29);--red:light-dark(#c92a16,#ff8a70);--warn:light-dark(#ffe9e4,#4a1d18);--sun:#ffd23f;--plum:#2a1026}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}
+h1{font-size:34px}h2{font-size:22px}h3{font-size:18px}p{margin:0}
+main{max-width:760px;margin:auto;padding:20px 16px 110px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,.btn{min-height:46px;border:0;border-radius:12px;padding:10px 16px;background:var(--field);font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.main{background:#c92a16;color:#fff}.sun{background:var(--sun);color:var(--plum)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input:not([type=checkbox]),textarea,select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{resize:vertical}label{display:block;font-weight:700;margin-top:16px}label>small,.soft{color:var(--soft);font-weight:400;font-size:14px}label>small{display:block}
+label input,label textarea,label select{margin-top:6px;font-weight:400}
+.note{background:var(--warn);border-radius:12px;padding:14px;margin-top:16px}.note ul{margin:6px 0 0;padding-left:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);color:var(--plum)}
+.top>div{max-width:760px;margin:auto;padding:20px 16px 16px}
+.top input{background:#fff;color:var(--plum);border-color:transparent;margin-top:14px;-webkit-appearance:none}
+.top input::placeholder{color:#6d5468}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.chips button{flex:none;min-height:44px;background:transparent;color:var(--plum);border:1.5px solid var(--plum);border-radius:22px}
+.chips button[aria-pressed=true]{background:var(--plum);color:#fff}
+.back{background:transparent;color:var(--plum);padding-left:0}
+</style>
+<header class="top"><div>
+  <button class="back" id="back" hidden>Back</button>
+  <h1 id="head">My recipe box</h1>
+  <div id="finder">
+    <input id="q" type="search" placeholder="Search dish, ingredient or tag" aria-label="Search recipes" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+</div></header>
+
+<style>
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px 14px;list-style:none;margin:0;padding:0}
+#grid button{display:block;width:100%;padding:0;background:none;text-align:left;font-weight:400;border-radius:14px}
+.pic{display:flex;align-items:flex-end;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#c92a16;color:#fff;font:800 24px/1.05 Gabarito,sans-serif}
+.pic img{width:100%;height:100%;object-fit:cover}.pic span{padding:14px}
+.pic.b{background:#ffd23f;color:#2a1026}.pic.c{background:#5b1f4f}.pic.d{background:#f08a24;color:#2a1026}
+#grid h3{margin-top:8px}
+#empty{text-align:center;padding:10px 0}#empty svg{width:min(290px,80%)}#empty p{max-width:34ch;margin:10px auto}
+#add{position:fixed;right:max(16px,calc(50% - 364px));bottom:max(20px,env(safe-area-inset-bottom));box-shadow:0 4px 14px #0005;min-height:54px;padding:12px 22px;border-radius:27px}
+</style>
+<main id="list">
+  <p id="status" class="soft" role="status">Opening your recipes…</p>
+  <ul id="grid"></ul>
+  <div id="empty" hidden>
+    <svg viewBox="0 0 300 210" role="img" aria-label="A frying pan with an egg"><path d="M196 92 290 60a10 10 0 0 1 8 18l-92 40z" fill="#c92a16"/><circle cx="118" cy="108" r="96" fill="#2a1026"/><circle cx="118" cy="108" r="80" fill="#5b1f4f"/><path d="M66 100c0-34 34-46 60-38 28-8 58 16 48 44 8 28-20 52-46 42-28 14-66-12-62-48z" fill="#fff"/><circle cx="120" cy="106" r="24" fill="#ffd23f"/><circle cx="112" cy="98" r="6" fill="#fff"/></svg>
+    <h2 id="emptyHead"></h2><p class="soft" id="emptyText"></p>
+  </div>
+  <section style="margin-top:36px;border-top:3px solid var(--sun);padding-top:14px">
+    <h2>Google AI key</h2>
+    <p class="soft" style="margin:4px 0 12px" id="keyState"></p>
+    <form id="keyForm"><label for="key" style="margin:0 0 10px">Paste your key<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="row"><button class="sun">Save key</button><button type="button" id="keyDel">Remove key</button></div></form>
+    <h2 style="margin-top:30px">Backup</h2>
+    <p class="soft" style="margin:4px 0 12px">Recipes are kept only on this phone. Your Google key is not in the backup. Save a copy to Files now and then.</p>
+    <div class="row"><button id="backup">Save a backup</button><button id="restore">Restore a backup</button></div>
+    <input id="restoreFile" type="file" accept=".json,application/json" hidden>
+    <p id="safeMsg" role="status" style="margin-top:10px"></p>
+  </section>
+</main>
+<button class="main" id="add">Add a recipe</button>
+
+<style>
+#view .hero{width:100%;max-height:420px;object-fit:cover;border-radius:16px;margin-bottom:16px}
+#view section{margin-top:26px}#view ul.ing{list-style:none;padding:0;margin:8px 0}
+.ing label{display:flex;gap:12px;font-weight:400;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+.ing input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#c92a16}.ing input:checked+span{text-decoration:line-through;color:var(--soft)}
+#view ol{padding-left:28px;margin:8px 0}#view ol li{padding:7px 0 7px 6px}#view ol li::marker{font:800 20px Gabarito,sans-serif;color:var(--red)}
+.pre{white-space:pre-wrap}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:700}
+</style>
+<main id="view" hidden></main>
+
+<style>
+#files,#media{padding:14px;border:2px dashed var(--line);height:auto}
+#cover img{height:120px;border-radius:10px;display:block;margin-top:8px}
+fieldset{border:0;border-top:3px solid var(--sun);padding:6px 0 0;margin:24px 0 0}
+</style>
+<main id="edit" hidden>
+  <div id="intake">
+    <label for="src">TikTok or web link<small>In TikTok: Share, then Copy link. It stays with the recipe so you can watch it again.</small><input id="src" inputmode="url" autocomplete="off" placeholder="Paste the link"></label>
+    <label for="media">Video or screenshots<small>Save the TikTok to your phone first, then pick it here. Under 60 MB.</small><input id="media" type="file" accept="video/*,image/*" multiple></label>
+    <label for="raw">Caption or recipe text<small>Optional. A recipe copied from Safari can go here with nothing else.</small><textarea id="raw" rows="3"></textarea></label>
+    <div class="row" style="margin-top:14px"><button class="main" id="type">Type it out for me</button><button id="stop" hidden>Stop</button></div>
+    <p id="msg" role="status" style="margin-top:12px"></p>
+    <details style="margin-top:14px"><summary style="min-height:44px;padding:10px 0;font-weight:700;cursor:pointer">Use a different AI by hand</summary>
+      <p class="soft" style="margin-bottom:12px">Copy the instructions, paste them into any AI with the video, then paste its whole answer into the box above.</p>
+      <div class="row"><button id="copy">Copy instructions</button><a class="btn sun" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini</a></div>
+      <p id="copyMsg" role="status" style="margin-top:8px"></p>
+      <textarea id="manual" rows="5" readonly hidden aria-label="Instructions to copy"></textarea>
+    </details>
+  </div>
+  <div id="checks"></div>
+  <form id="form">
+    <fieldset>
+    <h2>Recipe</h2>
+    <label for="title">Name<input id="title" autocomplete="off"></label>
+    <label for="kind">Type<select id="kind"><option value="cooking">Cooking or baking</option><option value="canning">Canning</option></select></label>
+    <label for="files">Cover picture<small>Optional. Pick a photo, or a video to use a still from it.</small><input id="files" type="file" accept="image/*,video/*"></label>
+    <div id="cover"></div>
+    <div class="row"><label for="servings">Makes<input id="servings"></label><label for="time">Time<input id="time"></label></div>
+    <label for="ingredients">Ingredients<small>One per line</small><textarea id="ingredients" rows="8"></textarea></label>
+    <label for="steps">Steps<small>One per line</small><textarea id="steps" rows="8"></textarea></label>
+    <div id="canFields">
+      <label for="method">Canning method<select id="method"><option value="">Not stated</option><option>Water bath</option><option>Pressure canner</option><option>Steam canner</option></select></label>
+      <div class="row"><label for="jar">Jar size<input id="jar"></label><label for="headspace">Headspace<input id="headspace"></label></div>
+      <div class="row"><label for="process">Processing time<input id="process"></label><label for="pressure">Pressure and altitude<input id="pressure"></label></div>
+      <label for="canned">Date canned<input id="canned" type="date"></label>
+    </div>
+    <label for="tags">Tags<small>Separate with commas</small><input id="tags" autocomplete="off"></label>
+    <label for="notes">Notes<textarea id="notes" rows="3"></textarea></label>
+    </fieldset>
+    <div class="row" style="margin-top:20px"><button class="main" id="save">Save recipe</button></div>
+    <p id="saveMsg" role="status" style="margin-top:10px"></p>
+  </form>
+</main>
+
+<script>
+/* Keeps recipes and pictures in this phone's own storage (IndexedDB). Only "Type it out for me" sends anything: the chosen video or text goes to Google. */
+const Store=(()=>{
+  const pics={},subs=[],req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  const open=(async()=>{const r=indexedDB.open('recipe-box',1);r.onupgradeneeded=()=>{r.result.createObjectStore('recipes');r.result.createObjectStore('pics')};return req(r)})();
+  const put=async(s,k,v)=>{const t=(await open).transaction(s,'readwrite');v===undefined?t.objectStore(s).delete(k):t.objectStore(s).put(v,k);return new Promise((ok,no)=>{t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})};
+  const all=async s=>{const o=(await open).transaction(s).objectStore(s),[k,v]=await Promise.all([req(o.getAllKeys()),req(o.getAll())]);return k.map((x,i)=>[x,v[i]])};
+  const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const show=b=>URL.createObjectURL(new Blob([b.data],{type:b.type}));
+  const fire=async()=>{const rows=await all('recipes'),s={docs:rows.map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}};subs.forEach(f=>f(s))};
+  const doc=id=>({id,
+    set:async d=>{await put('recipes',id,d);await fire()},
+    update:async d=>{const old=(await all('recipes')).find(r=>r[0]===id);if(!old)throw Error('gone');await put('recipes',id,{...old[1],...d});await fire()},
+    delete:async()=>{await put('recipes',id);await fire()}});
+  const db={doc:p=>doc(p.split('/')[1]),collection:()=>({doc:()=>doc(newId()),onSnapshot:(f,no)=>{subs.push(f);fire().catch(no)}})};
+  const assets={
+    upload:async b=>{const id=newId(),v={type:b.type,data:await b.arrayBuffer()};await put('pics',id,v);pics[id]=show(v);return{id}},
+    delete:async id=>{await put('pics',id);URL.revokeObjectURL(pics[id]);delete pics[id]}};
+  const ready=(async()=>{for(const[k,v]of await all('pics'))pics[k]=show(v);navigator.storage?.persist?.().catch(()=>{})})();
+  const b64=a=>{const u=new Uint8Array(a);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+  return{pics,use:async n=>{await ready;return{db,assets}[n]||null},
+    async dump(){return JSON.stringify({app:'recipe-box',recipes:await all('recipes'),pics:(await all('pics')).map(([k,v])=>[k,b64(v.data)])})},
+    async load(t){
+      const j=JSON.parse(t);if(j?.app!=='recipe-box'||!Array.isArray(j.recipes))throw Error('not ours');
+      for(const[k,d]of j.pics||[]){const v={type:'image/jpeg',data:Uint8Array.from(atob(d),c=>c.charCodeAt(0)).buffer};await put('pics',String(k),v);pics[k]=show(v)}
+      for(const[k,d]of j.recipes)if(d&&typeof d==='object')await put('recipes',String(k),d);
+      await fire();return j.recipes.length}};
+})();
+{
+const $=i=>document.getElementById(i);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=['src','raw','title','kind','servings','time','ingredients','steps','method','jar','headspace','process','pressure','canned','tags','notes'];
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const link=s=>{const m=String(s||'').match(/https?:\/\/[^\s<>"']+/i);return m?m[0].replace(/^http:/i,'https:'):''};
+const isTT=u=>/^https:\/\/([\w-]+\.)*tiktok\.com\//i.test(u||'');
+const imgURL=id=>Store.pics[id]||'';
+const NC='https://nchfp.uga.edu/';
+let recipes=[],loaded=false,db=null,assets=null,route='list',filter='all';
+let ed={id:null,cover:'',blob:null,unsure:[]},coverURL='';
+const ready={db:useStore('db'),assets:useStore('assets')};
+async function useStore(n){try{return await Store.use(n)}catch{return null}}
+
+/* ---------- moving between screens ---------- */
+function go(r,fresh=true){
+  if(r==='add'&&fresh)openForm(null);
+  if(r.startsWith('edit-')&&fresh)openForm(recipes.find(x=>x.id===r.slice(5)));
+  route=r;try{if(location.hash.slice(1)!==r)location.hash=r}catch{}
+  show();scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{const r=location.hash.slice(1)||'list';if(r!==route)go(r)});
+function show(){
+  const form=route==='add'||route.startsWith('edit-'),view=route.startsWith('r-');
+  $('list').hidden=$('add').hidden=$('finder').hidden=form||view;
+  $('back').hidden=!(form||view);$('edit').hidden=!form;$('view').hidden=!view;
+  $('head').textContent=route==='add'?'Add a recipe':form?'Edit recipe':'My recipe box';
+  $('head').hidden=view;
+  if(view)drawView();else if(!form)drawList();
+}
+$('back').onclick=()=>{go(route.startsWith('edit-')?'r-'+route.slice(5):'list')};
+$('add').onclick=()=>go('add');
+
+/* ---------- list and search ---------- */
+const FIL=[['all','All'],['fav','Favorites'],['cooking','Cooking'],['canning','Canning'],['tiktok','TikTok']];
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){filter=b.dataset.f;drawList()}};
+$('q').oninput=drawList;
+function drawList(){
+  $('chips').innerHTML=FIL.map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===filter}">${n}</button>`).join('');
+  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit=recipes.filter(r=>(filter==='all'||(filter==='fav'?r.fav:filter==='tiktok'?isTT(r.src):r.kind===filter))&&words.every(w=>
+    [r.title,r.ingredients,r.steps,r.tags,r.notes,r.src,r.method].join(' ').toLowerCase().includes(w)))
+    .sort((a,b)=>(b.added||0)-(a.added||0));
+  $('grid').innerHTML=hit.map(r=>{const u=imgURL(r.cover),n=[...r.id].reduce((a,c)=>a+c.charCodeAt(0),0)%4;
+    return `<li><button data-id="${E(r.id)}"><div class="pic ${'abcd'[n]}">${u?`<img src="${u}" alt="" loading="lazy">`:`<span>${E(r.title)}</span>`}</div>${u?`<h3>${E(r.title)}</h3>`:''}<span class="soft">${E([r.kind==='canning'?'Canning':'',isTT(r.src)?'TikTok':'',r.time].filter(Boolean).join(', '))}</span></button></li>`}).join('');
+  $('empty').hidden=!loaded||hit.length>0;
+  $('emptyHead').textContent=recipes.length?'Nothing matches':'Your box is empty';
+  $('emptyText').textContent=recipes.length?'Try another word, or tap All.':'Add your Google key below, then add a TikTok video and it gets typed out for you.';
+}
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b)go('r-'+b.dataset.id)};
+
+/* ---------- one recipe ---------- */
+function drawView(){
+  const r=recipes.find(x=>x.id===route.slice(2)),v=$('view');
+  if(!r){v.innerHTML=`<p>${loaded?'This recipe is no longer here.':'Opening your recipes…'}</p>`;return}
+  const u=imgURL(r.cover),s=link(r.src),can=r.kind==='canning';
+  const facts=[['Makes',r.servings],['Time',r.time],...(can?[['Method',r.method||'Not stated'],['Jar size',r.jar||'Not stated'],['Headspace',r.headspace||'Not stated'],['Processing time',r.process||'Not stated'],['Pressure and altitude',r.pressure||'Not stated'],['Date canned',r.canned]]:[])].filter(x=>x[1]);
+  v.innerHTML=(u?`<img class="hero" src="${u}" alt="">`:'')+`<h1>${E(r.title)}</h1>`+
+  (s?`<div class="row" style="margin-top:14px"><a class="btn sun" href="${E(s)}" target="_blank" rel="noopener">${isTT(s)?'Watch on TikTok':'Open the original'}</a></div>`:'')+
+  (facts.length?`<dl>${facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${E(b)}</dd></div>`).join('')}</dl>`:'')+
+  (can?`<div class="note"><b>Check before you can this.</b> The method, times and pressure come from the original post. Follow a tested recipe for the same food and jar size, adjusted for your altitude. <a href="${NC}" target="_blank" rel="noopener" style="color:inherit">National Center for Home Food Preservation</a><div class="row" style="margin-top:12px"><button id="tested">Copy a safety check for my AI</button></div><p id="testedMsg" role="status" class="pre" style="margin-top:8px">${E(r.tested)}</p>${srcList(r.testedSources)}</div>`:'')+
+  ((r.unsure||[]).length?`<div class="note"><b>Not clear in the original</b><ul>${r.unsure.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`:'')+
+  `<section><h2>Ingredients</h2><ul class="ing">${lines(r.ingredients).map((x,i)=>`<li><label for="i${i}"><input type="checkbox" id="i${i}"><span>${E(x)}</span></label></li>`).join('')}</ul></section>
+  <section><h2>Steps</h2><ol>${lines(r.steps).map(x=>`<li>${E(x)}</li>`).join('')}</ol></section>`+
+  (r.notes?`<section><h2>Notes</h2><p class="pre">${E(r.notes)}</p></section>`:'')+(r.tags?`<p class="soft" style="margin-top:16px">${E(r.tags)}</p>`:'')+
+  `<div class="row" style="margin-top:28px"><button id="fav">${r.fav?'Remove favorite':'Add to favorites'}</button><button id="editB">Edit</button><button id="del">Delete</button></div><p id="viewMsg" role="status" style="margin-top:10px"></p>`;
+  $('editB').onclick=()=>go('edit-'+r.id);
+  $('fav').onclick=async e=>{e.target.disabled=true;try{await db.doc('recipes/'+r.id).update({fav:!r.fav})}catch{e.target.disabled=false;$('viewMsg').textContent="That didn't save. Try again."}};
+  let sure=false;
+  $('del').onclick=async e=>{
+    if(!sure){sure=true;e.target.textContent='Tap again to delete';return}
+    try{await db.doc('recipes/'+r.id).delete();if(r.cover)assets?.delete(r.cover).catch(()=>{});go('list')}catch{$('viewMsg').textContent="That didn't delete. Try again."}};
+  if(can)$('tested').onclick=()=>compare(r);
+}
+const srcList=a=>(a||[]).filter(x=>/^https:\/\//.test(x.url)).slice(0,5).map(x=>`<p><a href="${E(x.url)}" target="_blank" rel="noopener" style="color:inherit">${E(x.title||x.url)}</a></p>`).join('');
+
+async function compare(r){
+  const t=`Find a tested home canning recipe closest to the one below, using only the National Center for Home Food Preservation (nchfp.uga.edu), USDA, or US university extension sites. Compare method, jar size, headspace, processing time, pressure, altitude adjustment and added acid. Say first if the recipe below is unsafe or differs. Give only figures found in those sources, with a link to each. If there is no tested match, say so and say it should not be canned for the shelf as written.\n\n`+
+    [['Name',r.title],['Ingredients',r.ingredients],['Steps',r.steps],['Method',r.method],['Jar size',r.jar],['Headspace',r.headspace],['Processing time',r.process],['Pressure and altitude',r.pressure]].map(([a,b])=>a+': '+(b||'not stated')).join('\n');
+  let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}
+  $('testedMsg').textContent=ok?'Copied. Paste it into Gemini or another AI, then open the links it gives and follow the tested recipe itself.':"Copying didn't work. Look the food up on the site above.";
+}
+
+/* ---------- form ---------- */
+function openForm(r){
+  for(const k of F)$(k).value=r?.[k]??(k==='kind'?'cooking':'');
+  $('files').value=$('media').value='';$('msg').textContent=$('copyMsg').textContent=$('saveMsg').textContent='';$('manual').hidden=true;
+  ed={id:r?.id||null,cover:r?.cover||'',blob:null,unsure:r?.unsure||[]};paint();
+}
+function paint(){
+  $('canFields').hidden=$('kind').value!=='canning';
+  if(coverURL)URL.revokeObjectURL(coverURL);coverURL=ed.blob?URL.createObjectURL(ed.blob):'';
+  const u=coverURL||imgURL(ed.cover);$('cover').innerHTML=u?`<img src="${u}" alt="Cover picture">`:'';
+  $('checks').innerHTML=(ed.unsure.length?`<div class="note"><b>Check these before saving</b><ul>${ed.unsure.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div>`:'')+
+    ($('kind').value==='canning'?`<div class="note"><b>Canning:</b> anything the video didn't state is left blank, not guessed. Follow a tested recipe for the final method and times.</div>`:'');
+}
+$('kind').onchange=paint;
+
+/* ---------- instructions out, answer in ---------- */
+const ASK=`Type out the recipe in the cooking video, screenshots or text I'm giving you. Use what is said out loud, shown on screen and written in the caption.
+Use ONLY what the material shows or says. Never invent or fill in an ingredient, amount, temperature or time; leave it out and list it in "unsure". If you can't open or see the video, set "found" to false. Don't guess from the link.
+If this is home canning, kind is "canning". Copy method, jar size, headspace, processing time and pressure only if stated, otherwise "". Also list in "unsure" any missing canning detail and any practice that is not a tested method (water-bathing low-acid food, open-kettle, oven or dry canning, inverting jars, no added acid for tomatoes).
+Reply with only this JSON in one code block:
+{"found":true,"title":"","kind":"cooking or canning","servings":"","time":"","ingredients":["amount and item"],"steps":["one step"],"method":"Water bath, Pressure canner, Steam canner, or empty","jar":"","headspace":"","process":"","pressure":"","tags":["up to 5"],"notes":"","unsure":["short plain sentence"]}`;
+$('copy').onclick=async()=>{
+  const u=link($('src').value),t=ASK+(u?'\n\nIt came from: '+u:'');
+  try{await navigator.clipboard.writeText(t);$('manual').hidden=true;$('copyMsg').textContent='Copied. Paste it into your AI and attach the video.'}
+  catch{$('manual').value=t;$('manual').hidden=false;$('manual').select();$('copyMsg').textContent='Press and hold the text below to copy it.'}
+};
+const list=a=>(Array.isArray(a)?a:a?String(a).split('\n'):[]).map(x=>String(x).replace(/\s*\n\s*/g,' ').trim()).filter(Boolean);
+/* Reads an AI's JSON answer, or sorts ordinary recipe text by its headings. */
+function readAnswer(t){
+  const a=t.indexOf('{'),b=t.lastIndexOf('}');
+  if(a>=0&&b>a){const j=t.slice(a,b+1);for(const x of[j,j.replace(/[\u201c\u201d]/g,'"').replace(/,\s*([}\]])/g,'$1')]){try{const o=JSON.parse(x);if(o&&typeof o==='object')return o}catch{}}
+    }
+  if(/"(found|ingredients)"\s*:/.test(t))return{broken:true};
+  const o={title:'',ingredients:[],steps:[],notes:[],unsure:[]};let at='top';const top=[];
+  for(let l of t.split('\n')){
+    l=l.replace(/[*_#]+/g,'').trim();if(!l||/^https?:\/\/\S+$/.test(l))continue;
+    const h=l.replace(/:$/,'').toLowerCase();
+    if(/^(the )?ingredients?( list)?$/.test(h)){at='ingredients';continue}
+    if(/^(steps|directions?|instructions?|method|preparation|how to make( it)?)$/.test(h)){at='steps';continue}
+    if(/^(recipe )?(notes?|tips)$/.test(h)){at='notes';continue}
+    const m=l.match(/^(serves|servings|yields?|makes|total time|time)\s*:\s*(.+)$/i);
+    if(m&&at!=='steps'){o[/time/i.test(m[1])?'time':'servings']=m[2];continue}
+    l=at==='ingredients'?l.replace(/^[-\u2022\u25a2\u2610]\s*/,''):l.replace(/^([-\u2022]|(step\s*)?\d+[.):])\s*/i,'');
+    if(l)(at==='top'?top:o[at]).push(l);
+  }
+  o.title=(top.shift()||'').slice(0,120);o.notes=[...top,...o.notes].join('\n');
+  if(/\b(canning|water bath|pressure cann)/i.test(t))o.kind='canning';
+  return o;
+}
+/* ---------- Google AI ---------- */
+const getKey=()=>{try{return localStorage.getItem('gkey')||''}catch{return''}};
+const keyText=()=>{$('keyState').textContent=getKey()?'A key is saved on this phone.':'Needed for Type it out for me. It is saved only on this phone. Never share it with anyone.'};keyText();
+$('keyForm').onsubmit=e=>{e.preventDefault();const k=$('key').value.trim();if(!k)return;try{localStorage.setItem('gkey',k);$('key').value='';keyText()}catch{$('keyState').textContent="This browser won't save the key."}};
+$('keyDel').onclick=()=>{try{localStorage.removeItem('gkey')}catch{}keyText()};
+const MODELS=['gemini-flash-latest','gemini-3.8-flash','gemini-3.5-flash','gemini-2.5-flash'];
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no({say:"That file couldn't be opened."});r.readAsDataURL(f)});
+async function google(prompt,files,readLink,signal){
+  const parts=[JSON.stringify({text:prompt})];
+  for(const f of files){const t=f.type==='video/quicktime'||/\.mov$/i.test(f.name)?'video/mov':f.type||'video/mp4';parts.push(`{"inline_data":{"mime_type":${JSON.stringify(t)},"data":"${await b64(f)}"}}`)}
+  const body=new Blob([`{"contents":[{"role":"user","parts":[${parts.join(',')}]}]`+(readLink?',"tools":[{"url_context":{}}]':',"generationConfig":{"responseMimeType":"application/json"}')+'}'],{type:'application/json'});
+  let last=0;
+  for(const m of MODELS){
+    let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':getKey()},body,signal})}
+    catch(e){throw signal.aborted?{say:'Stopped.'}:{say:"Couldn't reach Google. Check your connection, or try a shorter video."}}
+    const j=await r.json().catch(()=>({}));
+    if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(t)return t;throw{say:'Google sent back an empty answer. Try again.'}}
+    last=r.status;const why=j.error?.message||'';
+    if(/api key/i.test(why)||last===401||last===403)throw{say:"Google didn't accept your key. Check it at the bottom of the main screen."};
+    if(![404,429,500,503].includes(last))throw{say:last===413||/size|large/i.test(why)?'That video is too big. Trim it in Photos and try again.':'Google could not read that. '+why.slice(0,160)};
+  }
+  throw{say:last===429?"You've hit Google's limit for now. Try again later, or tomorrow.":'Google is busy or unavailable. Try again in a minute.'};
+}
+$('type').onclick=async()=>{
+  const tell=t=>$('msg').textContent=t,raw=$('raw').value.trim(),src=link($('src').value),files=[...$('media').files],mine=ed;
+  if(!files.length&&!raw&&!src)return tell('Add a video, screenshots or some text first.');
+  if(!files.length&&raw){const j=readAnswer(raw);if(j.broken)return tell('Part of that answer is missing. Copy the whole thing and paste it again.');if(j.found!==false&&(list(j.ingredients).length||list(j.steps).length))return fill(j,raw)}
+  if(!files.length&&!raw&&isTT(src))return tell("TikTok doesn't let apps read a video from its link. Save the video to your phone and add it here. The link stays with the recipe.");
+  if(!getKey())return tell('Add your Google key at the bottom of the main screen first, or use a different AI by hand below.');
+  if(files.reduce((n,f)=>n+f.size,0)>60*1048576)return tell('That video is over 60 MB. Trim it in Photos and try again.');
+  const c=new AbortController();$('stop').onclick=()=>c.abort();$('stop').hidden=false;$('type').disabled=true;tell('Typing it out. This can take a minute…');
+  try{
+    const t=await google(ASK+(raw?'\n\nText that came with it:\n'+raw.slice(0,30000):'')+(src?'\n\nIt came from: '+src:''),files,!files.length&&!raw,c.signal);
+    if(mine!==ed)return;
+    const j=readAnswer(t);
+    if(j.broken||j.found===false||!(list(j.ingredients).length||list(j.steps).length))tell(j.broken?'The answer was cut off. Try again.':"Google couldn't find a recipe in that. Try adding the caption.");
+    else fill(j,'');
+  }catch(e){if(mine===ed)tell(e?.say||"That didn't work. Try again.")}
+  finally{$('type').disabled=false;$('stop').hidden=true}
+};
+function fill(j,raw){
+  const tell=t=>$('msg').textContent=t;
+  for(const k of['title','servings','time','jar','headspace','process','pressure','notes'])$(k).value=j[k]?String(j[k]):'';
+  $('kind').value=j.kind==='canning'?'canning':'cooking';
+  $('method').value=['Water bath','Pressure canner','Steam canner'].includes(j.method)?j.method:'';
+  $('ingredients').value=list(j.ingredients).join('\n');$('steps').value=list(j.steps).join('\n');$('tags').value=list(j.tags).join(', ');
+  if(!$('src').value)$('src').value=link(raw.startsWith('{')?'':raw);
+  ed.unsure=list(j.unsure);paint();keep();tell('Done. Check it below, then save.');
+  ($('checks').firstChild||$('form')).scrollIntoView({block:'start'});
+}
+
+/* ---------- cover picture ---------- */
+const wait=(el,ev)=>new Promise((ok,no)=>{const t=setTimeout(no,15000);el.addEventListener(ev,()=>{clearTimeout(t);ok()},{once:true});el.addEventListener('error',()=>{clearTimeout(t);no()},{once:true})});
+$('files').onchange=()=>makeCover($('files').files[0]);
+async function makeCover(f){
+  const mine=ed;if(!f)return;
+  const u=URL.createObjectURL(f),vid=f.type.startsWith('video/'),el=document.createElement(vid?'video':'img');
+  $('saveMsg').textContent='';$('save').disabled=true;
+  try{
+    if(vid){el.muted=el.playsInline=true;el.preload='auto';el.style.cssText='position:fixed;width:2px;height:2px;opacity:.01;left:0;top:0';document.body.append(el);
+      const got=wait(el,'loadeddata');el.src=u;el.load();el.play().then(()=>el.pause()).catch(()=>{});await got;el.pause();
+      if(isFinite(el.duration)){const s=wait(el,'seeked');el.currentTime=el.duration*.85;await s}}
+    else{el.src=u;await el.decode()}
+    const W=el.videoWidth||el.naturalWidth,H=el.videoHeight||el.naturalHeight,k=Math.min(1,1000/Math.max(W,H)),c=document.createElement('canvas');
+    c.width=W*k;c.height=H*k;c.getContext('2d').drawImage(el,0,0,c.width,c.height);
+    const b=await new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),'image/jpeg',.85));
+    if(mine===ed){ed.blob=b;paint()}
+  }catch{$('saveMsg').textContent="That picture didn't open. Try another."}
+  el.remove();URL.revokeObjectURL(u);$('save').disabled=false;
+}
+$('media').onchange=()=>makeCover($('media').files[0]);
+
+/* ---------- saving ---------- */
+$('form').onsubmit=async e=>{
+  e.preventDefault();const m=$('saveMsg');
+  if(!$('title').value.trim()){m.textContent='Give it a name first.';$('title').focus();return}
+  $('save').disabled=true;m.textContent='Saving…';
+  try{
+    db=await ready.db;if(!db)throw Error('nodb');
+    const old=recipes.find(r=>r.id===ed.id),d={};for(const k of F)if(k!=='raw')d[k]=$(k).value.trim();
+    d.src=link(d.src);d.unsure=ed.unsure;d.fav=old?.fav||false;d.added=old?.added||Date.now();d.cover=ed.cover;
+    const same=old&&['title','ingredients','steps','method','jar','headspace','process','pressure'].every(k=>old[k]===d[k]);
+    if(same&&old.tested){d.tested=old.tested;d.testedSources=old.testedSources||[]}
+    let lost=false;
+    if(ed.blob){assets=await ready.assets;try{d.cover=(await assets.upload(ed.blob)).id}catch{lost=true}}
+    const ref=ed.id?db.doc('recipes/'+ed.id):db.collection('recipes').doc();
+    await ref.set(d);
+    if(old?.cover&&old.cover!==d.cover)assets?.delete(old.cover).catch(()=>{});
+    recipes=[...recipes.filter(r=>r.id!==ref.id),{...d,id:ref.id}];ed.blob=null;
+    try{localStorage.removeItem('draft')}catch{}
+    go('r-'+ref.id);if(lost)$('viewMsg').textContent='Saved, but the picture did not upload.';
+  }catch(err){m.textContent=err?.code==='quota_exceeded'?'Your recipe box is full. Delete a few to make room.':"That didn't save. Check your connection and try again."}
+  $('save').disabled=false;
+};
+const draft=()=>({route,id:ed.id,cover:ed.cover,unsure:ed.unsure,v:Object.fromEntries(F.map(k=>[k,$(k).value])),q:$('q').value,filter});
+let kt;function keep(){clearTimeout(kt);kt=setTimeout(()=>{try{if(route==='add')localStorage.setItem('draft',JSON.stringify(draft()))}catch{}},300)}
+$('edit').addEventListener('input',keep);
+function restore(d){for(const k of F)if(typeof d.v?.[k]==='string')$(k).value=d.v[k];ed={id:d.id||null,cover:d.cover||'',blob:null,unsure:Array.isArray(d.unsure)?d.unsure:[]};paint()}
+
+/* ---------- backup ---------- */
+$('backup').onclick=async()=>{
+  const m=$('safeMsg');m.textContent='Making a backup…';
+  try{
+    const d=new Date(),two=n=>String(n).padStart(2,'0'),f=new File([await Store.dump()],`recipes-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}.json`,{type:'application/json'});
+    if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});m.textContent='Backup made.'}
+    else{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);m.textContent='Backup saved to your downloads.'}
+  }catch(e){m.textContent=e.name==='AbortError'?'No backup saved.':e.name==='NotAllowedError'?'Tap Save a backup once more.':"The backup didn't work. Try again."}
+};
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const n=await Store.load(await f.text());$('safeMsg').textContent=`Restored ${n} ${n===1?'recipe':'recipes'}.`}
+  catch{$('safeMsg').textContent="That isn't a recipe backup file."}
+  e.target.value='';
+};
+
+/* ---------- start ---------- */
+function start(d){
+  if(d?.v){restore(d);$('q').value=d.q||'';filter=d.filter||'all';go(d.route||'list',false)}
+  else{let s=null;try{s=JSON.parse(localStorage.getItem('draft'))}catch{}
+    const h=location.hash.slice(1);
+    if(s?.v&&(s.v.title||s.v.raw||s.v.src)){restore(s);go('add',false);$('msg').textContent='Picked up where you left off.'}
+    else go(h==='add'||h.startsWith('r-')?h:'list')}
+}
+(async()=>{
+  db=await ready.db;assets=await ready.assets;
+  if(!db){$('status').textContent="This browser isn't letting the app save anything. Open it in Safari with Private Browsing off.";return}
+  const t=setTimeout(()=>{$('status').hidden=false;$('status').textContent="Can't reach your recipes yet. Still trying…"},10000);
+  db.collection('recipes').onSnapshot(s=>{
+    const before=JSON.stringify(recipes.find(x=>'r-'+x.id===route));
+    recipes=s.docs.map(x=>({...x.data(),id:x.id}));
+    if(!s.metadata.fromCache){clearTimeout(t);loaded=true;$('status').hidden=true}
+    if(route==='list')drawList();
+    else if(route.startsWith('r-')&&JSON.stringify(recipes.find(x=>'r-'+x.id===route))!==before)drawView();
+    else if(route.startsWith('r-')&&!recipes.length)drawView();
+  },()=>{clearTimeout(t);$('status').hidden=false;$('status').textContent="Your recipes can't be opened right now. Close and reopen the app."});
+})();
+start();
+}
+</script>
+</body>
+</html>
