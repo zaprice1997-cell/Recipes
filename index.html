@@ -82,6 +82,7 @@ label input,label textarea,label select{margin-top:6px;font-weight:400}
     <div class="row"><button id="backup">Save a backup</button><button id="restore">Restore a backup</button></div>
     <input id="restoreFile" type="file" accept=".json,application/json" hidden>
     <p id="safeMsg" role="status" style="margin-top:10px"></p>
+    <p class="soft" style="margin-top:20px">Version 2</p>
   </section>
 </main>
 <button class="main" id="add">Add a recipe</button>
@@ -104,7 +105,7 @@ fieldset{border:0;border-top:3px solid var(--sun);padding:6px 0 0;margin:24px 0 
 <main id="edit" hidden>
   <div id="intake">
     <label for="src">TikTok or web link<small>In TikTok: Share, then Copy link. It stays with the recipe so you can watch it again.</small><input id="src" inputmode="url" autocomplete="off" placeholder="Paste the link"></label>
-    <label for="media">Video or screenshots<small>Save the TikTok to your phone first, then pick it here. Under 60 MB.</small><input id="media" type="file" accept="video/*,image/*" multiple></label>
+    <label for="media">Video or screenshots<small>Save the TikTok to your phone first, then pick it here. Keep the app open while it works.</small><input id="media" type="file" accept="video/*,image/*" multiple></label>
     <label for="raw">Caption or recipe text<small>Optional. A recipe copied from Safari can go here with nothing else.</small><textarea id="raw" rows="3"></textarea></label>
     <div class="row" style="margin-top:14px"><button class="main" id="type">Type it out for me</button><button id="stop" hidden>Stop</button></div>
     <p id="msg" role="status" style="margin-top:12px"></p>
@@ -301,20 +302,62 @@ function readAnswer(t){
   return o;
 }
 /* ---------- Google AI ---------- */
-const getKey=()=>{try{return localStorage.getItem('gkey')||''}catch{return''}};
+const clean=k=>String(k||'').replace(/[^\x21-\x7e]/g,'').replace(/^["']+|["']+$/g,'');
+const getKey=()=>{try{return clean(localStorage.getItem('gkey'))}catch{return''}};
 const keyText=()=>{$('keyState').textContent=getKey()?'A key is saved on this phone.':'Needed for Type it out for me. It is saved only on this phone. Never share it with anyone.'};keyText();
-$('keyForm').onsubmit=e=>{e.preventDefault();const k=$('key').value.trim();if(!k)return;try{localStorage.setItem('gkey',k);$('key').value='';keyText()}catch{$('keyState').textContent="This browser won't save the key."}};
+$('keyForm').onsubmit=e=>{e.preventDefault();const k=clean($('key').value);if(!k)return;try{localStorage.setItem('gkey',k);$('key').value='';keyText();testKey()}catch{$('keyState').textContent="This browser won't save the key."}};
 $('keyDel').onclick=()=>{try{localStorage.removeItem('gkey')}catch{}keyText()};
 const MODELS=['gemini-flash-latest','gemini-3.8-flash','gemini-3.5-flash','gemini-2.5-flash'];
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no({say:"That file couldn't be opened."});r.readAsDataURL(f)});
-async function google(prompt,files,readLink,signal){
-  const parts=[JSON.stringify({text:prompt})];
-  for(const f of files){const t=f.type==='video/quicktime'||/\.mov$/i.test(f.name)?'video/mov':f.type||'video/mp4';parts.push(`{"inline_data":{"mime_type":${JSON.stringify(t)},"data":"${await b64(f)}"}}`)}
-  const body=new Blob([`{"contents":[{"role":"user","parts":[${parts.join(',')}]}]`+(readLink?',"tools":[{"url_context":{}}]':',"generationConfig":{"responseMimeType":"application/json"}')+'}'],{type:'application/json'});
+const API='https://generativelanguage.googleapis.com/';
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+/* A tiny request that shows whether the key and the connection work. */
+async function check(){
+  try{const r=await fetch(API+'v1beta/models?pageSize=1',{headers:{'x-goog-api-key':getKey()}});if(r.ok)return'ok';const j=await r.json().catch(()=>({}));return/key/i.test(j.error?.message||'')||r.status===401||r.status===403?'key':'busy'}
+  catch{return'net'}
+}
+async function testKey(){
+  $('keyState').textContent='Checking your key with Google…';const c=await check();
+  $('keyState').textContent={ok:'Your key works and is saved on this phone.',key:"Google didn't accept that key. Copy the whole key and paste it again.",net:"The key is saved, but this phone couldn't reach Google. Turn off any VPN or ad blocker and save it again.",busy:'The key is saved. Google was busy, so I could not check it.'}[c];
+}
+const mime=f=>f.type==='video/quicktime'||/\.mov$/i.test(f.name)?'video/mov':f.type||'video/mp4';
+/* Sends a video through Google's file upload, then waits until it is ready to watch. */
+async function upload(f,signal,tell){
+  const k=getKey(),t=mime(f);let step='start';
+  try{
+    tell('Sending the video to Google…');
+    const a=await fetch(API+'upload/v1beta/files',{method:'POST',signal,headers:{'x-goog-api-key':k,'X-Goog-Upload-Protocol':'resumable','X-Goog-Upload-Command':'start','X-Goog-Upload-Header-Content-Length':String(f.size),'X-Goog-Upload-Header-Content-Type':t,'Content-Type':'application/json'},body:JSON.stringify({file:{display_name:'recipe video'}})});
+    if(!a.ok){const j=await a.json().catch(()=>({}));throw{say:/key/i.test(j.error?.message||'')||a.status===401||a.status===403?"Google didn't accept your key. Check it at the bottom of the main screen.":`Google wouldn't take the video (code ${a.status}). Try again in a minute.`}}
+    const url=a.headers.get('x-goog-upload-url');if(!url||!/^https:\/\/[\w.-]+\.googleapis\.com\//.test(url))throw Error('nourl');
+    step='send';
+    const b=await fetch(url,{method:'POST',signal,headers:{'X-Goog-Upload-Offset':'0','X-Goog-Upload-Command':'upload, finalize'},body:f});
+    if(!b.ok)throw{say:`The video didn't finish sending (code ${b.status}). Try again.`};
+    let file=(await b.json()).file;step='wait';
+    for(let i=0;file?.state==='PROCESSING'&&i<60;i++){
+      tell('Google is getting the video ready…');await nap(2000);if(signal.aborted)throw{say:'Stopped.'};
+      const r=await fetch(API+'v1beta/'+file.name,{signal,headers:{'x-goog-api-key':k}});if(r.ok)file=await r.json();
+    }
+    if(!file?.uri||/FAILED|PROCESSING/.test(file.state||''))throw{say:"Google couldn't open that video. Try a screen recording of it."};
+    return file;
+  }catch(e){
+    if(signal.aborted)throw{say:'Stopped.'};if(e?.say)throw e;
+    const c=await check();
+    throw{say:c==='key'?"Google didn't accept your key. Check it at the bottom of the main screen.":c==='net'?"This phone can't reach Google. Turn off any VPN or ad blocker, or switch between Wi-Fi and cellular, then try again.":`Your key works, but the video didn't get through (step: ${step}). Send this message to whoever built the app.`};
+  }
+}
+async function google(prompt,files,readLink,signal,tell){
+  const parts=[JSON.stringify({text:prompt})],sent=[];
+  try{
+  for(const f of files){
+    if(mime(f).startsWith('video/')){const g=await upload(f,signal,tell);sent.push(g.name);parts.push(JSON.stringify({file_data:{mime_type:g.mimeType||mime(f),file_uri:g.uri}}))}
+    else parts.push(`{"inline_data":{"mime_type":${JSON.stringify(mime(f))},"data":"${await b64(f)}"}}`);
+  }
+  tell('Typing it out. This can take a minute…');
+  const body=`{"contents":[{"role":"user","parts":[${parts.join(',')}]}]`+(readLink?',"tools":[{"url_context":{}}]':',"generationConfig":{"responseMimeType":"application/json"}')+'}';
   let last=0;
   for(const m of MODELS){
-    let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':getKey()},body,signal})}
-    catch(e){throw signal.aborted?{say:'Stopped.'}:{say:"Couldn't reach Google. Check your connection, or try a shorter video."}}
+    let r;try{r=await fetch(API+`v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':getKey()},body,signal})}
+    catch(e){throw signal.aborted?{say:'Stopped.'}:{say:"Lost the connection to Google while it was typing. Keep the app open and try again."}}
     const j=await r.json().catch(()=>({}));
     if(r.ok){const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(t)return t;throw{say:'Google sent back an empty answer. Try again.'}}
     last=r.status;const why=j.error?.message||'';
@@ -322,6 +365,7 @@ async function google(prompt,files,readLink,signal){
     if(![404,429,500,503].includes(last))throw{say:last===413||/size|large/i.test(why)?'That video is too big. Trim it in Photos and try again.':'Google could not read that. '+why.slice(0,160)};
   }
   throw{say:last===429?"You've hit Google's limit for now. Try again later, or tomorrow.":'Google is busy or unavailable. Try again in a minute.'};
+  }finally{for(const n of sent)fetch(API+'v1beta/'+n,{method:'DELETE',headers:{'x-goog-api-key':getKey()}}).catch(()=>{})}
 }
 $('type').onclick=async()=>{
   const tell=t=>$('msg').textContent=t,raw=$('raw').value.trim(),src=link($('src').value),files=[...$('media').files],mine=ed;
@@ -329,10 +373,10 @@ $('type').onclick=async()=>{
   if(!files.length&&raw){const j=readAnswer(raw);if(j.broken)return tell('Part of that answer is missing. Copy the whole thing and paste it again.');if(j.found!==false&&(list(j.ingredients).length||list(j.steps).length))return fill(j,raw)}
   if(!files.length&&!raw&&isTT(src))return tell("TikTok doesn't let apps read a video from its link. Save the video to your phone and add it here. The link stays with the recipe.");
   if(!getKey())return tell('Add your Google key at the bottom of the main screen first, or use a different AI by hand below.');
-  if(files.reduce((n,f)=>n+f.size,0)>60*1048576)return tell('That video is over 60 MB. Trim it in Photos and try again.');
+  if(files.reduce((n,f)=>n+f.size,0)>200*1048576)return tell('That video is over 200 MB. Trim it in Photos and try again.');
   const c=new AbortController();$('stop').onclick=()=>c.abort();$('stop').hidden=false;$('type').disabled=true;tell('Typing it out. This can take a minute…');
   try{
-    const t=await google(ASK+(raw?'\n\nText that came with it:\n'+raw.slice(0,30000):'')+(src?'\n\nIt came from: '+src:''),files,!files.length&&!raw,c.signal);
+    const t=await google(ASK+(raw?'\n\nText that came with it:\n'+raw.slice(0,30000):'')+(src?'\n\nIt came from: '+src:''),files,!files.length&&!raw,c.signal,tell);
     if(mine!==ed)return;
     const j=readAnswer(t);
     if(j.broken||j.found===false||!(list(j.ingredients).length||list(j.steps).length))tell(j.broken?'The answer was cut off. Try again.':"Google couldn't find a recipe in that. Try adding the caption.");
